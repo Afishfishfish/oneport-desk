@@ -12,7 +12,11 @@
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-516574"></a>
 </p>
 
-# OnePort Desk
+<h1 align="center">
+  <img src="docs/OnePort-Logo.png" width="100" alt="OnePort Desk Logo">
+  <br>
+  OnePort Desk
+</h1>
 
 **把 Ollama、Strata 和 LM Studio 接到同一个地址，在 Cherry Studio 里选模型就能切换服务。**
 
