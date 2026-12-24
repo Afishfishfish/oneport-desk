@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnePort Desk · 离线交互演示</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#f3f5f7; color:#1b293d; font:14px/1.6 "Microsoft YaHei UI","PingFang SC",Arial,sans-serif }
+header { background:#122739; color:white }
+nav,main { margin:auto; max-width:1220px; padding:0 28px }
+nav,.row { display:flex; align-items:center; gap:10px }
+nav { height:68px }
+nav svg { margin-right:3px }
+nav b { font:700 21px Arial; letter-spacing:-.5px }
+nav small { color:#b9cbdc; padding-left:15px; border-left:1px solid #556675; font-size:13px }
+nav span { color:#9ee6d4; font-size:13px }
+main { padding-top:28px; padding-bottom:28px }
+.spread { justify-content:space-between }
+.push { margin-left:auto }
+h1,h2,h3,p { margin:0 }
+h1 { font-size:25px }
+h2 { font-size:17px }
+h3 { font-size:14px }
+p,.sub,small { color:#637389; font-size:13px }
+code { font:13px Consolas,monospace }
+button,select,input { font:inherit; outline:none; border:1px solid #ccd5dd; border-radius:8px; background:white; color:inherit; padding:9px 12px; min-width:0 }
+input,select { width:100% }
+button { cursor:pointer; font-weight:600; white-space:nowrap }
+button:hover { background:#f0f8f7; border-color:#70bcb3 }
+button:disabled { opacity:.48; cursor:default }
+input:focus,select:focus,button:focus-visible { outline:2px solid #45b3a7; outline-offset:1px }
+.primary { background:#00796e; color:white; border-color:#00796e }
+.primary:hover { background:#00685d }
+.grid { display:grid; gap:20px; grid-template-columns:36% 1fr; margin-top:22px; align-items:start }
+.panel { background:white; border:1px solid #dce3e8; border-radius:14px; overflow:hidden; box-shadow:0 3px 8px #13283e04 }
+.pad { padding:21px 23px }
+.line { border-bottom:1px solid #e5eaf0 }
+.count { background:#eaf4f2; color:#00776c; padding:1px 9px; border-radius:10px; font:600 13px/1.6 Arial }
+.item { padding:17px 21px; border-bottom:1px solid #e9eef2; overflow-wrap:anywhere }
+.item strong { font-size:15px }
+.item code { display:block; margin:4px 0 9px; color:#536278 }
+.mini { padding:2px 4px; font-size:12px; border:0; color:#136f69; background:none }
+.red { color:#aa423c }
+.item .row { gap:6px }
+.tiny { font-size:12px }
+label { display:block; margin:15px 0 6px; color:#32455b; font-weight:600; font-size:13px }
+.chips { display:flex; flex-wrap:wrap; gap:7px; margin:15px 0 }
+.chips button { padding:5px 11px; font-size:13px }
+.chips .active { background:#eaf7f4; color:#006f64; border-color:#72c2b7 }
+.connection { display:grid; grid-template-columns:170px 1fr; gap:12px }
+.hint { margin-top:6px; font-size:12px; overflow-wrap:anywhere }
+.section { padding-top:20px; margin-top:21px; border-top:1px solid #e1e7ed }
+.blank { padding:26px 10px; text-align:center; background:#f8fafb; border:1px dashed #ced7e1; border-radius:10px; color:#65768a; margin:14px 0 }
+.list { max-height:325px; overflow:auto }
+.model,.cols { display:grid; grid-template-columns:21px minmax(0,1fr) minmax(0,1fr); align-items:center; gap:10px; margin:10px 0 }
+.model input { font-size:13px; padding:7px 9px }
+.model code { overflow-wrap:anywhere }
+.cols { font-size:12px; color:#53657b }
+.model [type=checkbox],.cols input { width:16px; height:16px; accent-color:#00796e; cursor:pointer }
+.notice { background:#eff6ff; color:#235882; border-radius:8px; margin-top:14px; font-size:13px; padding:10px 12px }
+.bad { background:#fff0ed; color:#a23425 }
+.good { background:#e7f8f3; color:#006454 }
+.foot { background:#f9fafb; padding:13px 22px; border-top:1px solid #e4eaf0 }
+.faint { color:#6f7b8a; font-weight:400 }
+#search { margin-top:12px }
+#services { max-height:550px; overflow:auto }
+.hide,[hidden] { display:none!important }
+#key { flex:1 }
+#auth { width:190px }
+.space { margin-top:15px }
+.flex { flex:1; min-width:0 }
+.wrap { flex-wrap:wrap }
+@media(max-width:840px) { .grid { grid-template-columns:1fr }
+.left { order:2 }
+.connection { grid-template-columns:1fr; gap:0 }
+main,nav { padding-left:14px; padding-right:14px }
+.pad { padding:17px }
+#auth { width:140px }
+nav small { display:none }
+.foot { flex-wrap:wrap }
+.chips button { padding:5px 8px }
+.model { gap:5px }
+.row { flex-wrap:wrap }
+ }
+
+
+#lan { display:block; margin:8px 0 12px; color:#00695e; overflow-wrap:anywhere }
+#bind { padding-top: 10px }
+#port { width: 90px }
+#services:empty { padding:22px }
+#services:empty::before { content:'还没有模型。先选服务，再添加模型。'; color:#637389 }
+#host { flex:1 }
+
+.demo{background:#def6f1;color:#114c47;padding:11px 20px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.demo button{padding:4px 10px;border-color:#6ab1a7;color:#125d55;font-size:13px}
+.demo b{letter-spacing:.5px}
+</style>
+
+<body>
+<header>
+<nav>
+<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#6ce2ca" stroke-width="2.4" stroke-linejoin="round">
+<path d="M2 9 15 2 28 9 15 16Z M2 15 15 22 28 15 M2 21 15 28 28 21"/>
+</svg>
+<b>OnePort Desk</b>
+<small>本地网关</small>
+<span class="push">●　示例数据</span>
+</nav>
+</header>
+<div class="demo"><b>离线演示 · DEMO</b><span>点击「添加所选模型」试试。全部为示例数据，刷新后重置。不会连接任何服务。</span><button id="resetDemo">重置演示</button></div>
+<main>
+<div class="row spread">
+<div>
+<h1>模型管理</h1>
+<p>将不同推理服务接到同一个 API 地址。</p>
+</div>
+<button id="undo" disabled>撤销上次修改</button>
+</div>
+<div id="toast" class="notice" hidden role="status">
+</div>
+<div class="grid">
+<div class="panel left">
+<div class="pad line row">
+<h2>已配置模型</h2>
+<span id="num" class="count">0</span>
+<button class="mini push" id="fresh">刷新</button>
+</div>
+<div id="services">
+</div>
+<div class="pad">
+<h3>客户端地址</h3>
+<code id="lan">
+</code>
+<p class="hint">这是示例地址。演示页不会启动网关。</p>
+<details id="bind">
+<summary>更改监听地址和端口</summary>
+<label for="host">本机 IPv4 与端口</label>
+<div class="row">
+<input id="host" spellcheck="false" aria-label="本机地址">
+<input id="port" type="number" min="1024" max="65535" aria-label="端口">
+</div>
+<p class="hint">127.0.0.1 只允许本机。局域网请填本机私有 IPv4，并限制防火墙来源。HTTP 不加密。</p>
+<button id="apply" class="space">保存监听设置</button>
+</details>
+</div>
+</div>
+<div class="panel">
+<div class="pad">
+<h2>接入服务</h2>
+<p>选择常用服务预填地址，也可以直接填写其他服务。</p>
+<div class="chips" id="presets">
+</div>
+<div class="connection">
+<div>
+<label for="proto">接口协议</label>
+<select id="proto">
+<option value="openai">OpenAI 兼容</option>
+<option value="ollama_chat">Ollama 原生</option>
+<option value="custom">自定义前缀</option>
+</select>
+</div>
+<div>
+<label for="url">API 基础地址</label>
+<input autocomplete="off" id="url" spellcheck="false" placeholder="http://127.0.0.1:端口/v1">
+</div>
+</div>
+<div id="other" hidden>
+<label for="prefix">LiteLLM 提供商前缀</label>
+<input id="prefix" placeholder="仅适用于可用 model、api_base、api_key 配置的提供商">
+</div>
+<p id="path" class="hint">
+</p>
+<label for="key">后端 API Key　<span class="faint">仅展示此项的配置位置</span>
+</label>
+<div class="row">
+<select id="auth" disabled>
+<option value="auto">沿用同地址密钥或免密</option>
+<option value="new">使用新密钥</option>
+<option value="none">免密访问</option>
+</select>
+<input type="password" id="key" autocomplete="new-password" disabled readonly placeholder="演示已禁用密钥输入">
+</div>
+<p class="hint">演示页无需密钥。请勿粘贴任何真实凭据。</p>
+<div class="row spread section">
+<h2>选择模型</h2>
+<div class="row">
+<button id="manual">＋ 手动添加</button>
+<button id="query" class="primary">获取模型</button>
+</div>
+</div>
+<div class="notice" id="msg" hidden role="status">
+</div>
+<div class="blank" id="empty">获取模型列表后勾选，或手动填写模型 ID</div>
+<div id="picker" hidden>
+<input id="search" type="search" placeholder="按模型 ID 筛选">
+<div class="cols">
+<input id="all" type="checkbox" title="选择筛选结果">
+<span>后端模型 ID</span>
+<span>客户端别名（可改）</span>
+</div>
+<div id="models" class="list">
+</div>
+</div>
+</div>
+<div class="row spread foot">
+<p>修改只在本页临时生效。</p>
+<button class="primary" id="save" disabled>添加所选模型</button>
+</div>
+</div>
+</div>
+</main>
+
+<script>'use strict';
+// In-memory tutorial only. No requests, browser storage, API keys or model weights.
+const $ = id => document.getElementById(id);
+const examples = {
+  '47831':['unsloth-q8_0','unsloth-ud-q4_k_xl'],
+  '11434':['qwen3:8b','gemma3:4b'],
+  '1234':['qwen-coder','mini-chat'],
+  '8888':['unsloth-demo','unsloth-code'],
+  '8080':['chat-gguf'],
+  '8000':['chat-small','chat-large']
+};
+let demoCfg = {host:'127.0.0.1',port:4000,items:[
+  {name:'strata-q8',kind:'openai',mid:'unsloth-q8_0',base:'http://127.0.0.1:47831/v1'},
+  {name:'local-chat',kind:'ollama_chat',mid:'qwen3:8b',base:'http://127.0.0.1:11434'},
+  {name:'local-code',kind:'openai',mid:'qwen-coder',base:'http://127.0.0.1:1234/v1'}
+]};
+let last=null, revision=0;
+const clone = x => JSON.parse(JSON.stringify(x));
+async function api(cmd, d={}) {
+  if (cmd==='state') return {...clone(demoCfg),rev:revision,undo:last!==null,
+    items:demoCfg.items.map((r,index)=>({...r,index}))};
+  if (cmd==='discover') {
+    let port;
+    try {port=new URL(d.base).port;} catch {throw Error('演示时请选择一个预设服务。')}
+    return {ids:examples[port]||['sample-chat','sample-code']};
+  }
+  const prev=clone(demoCfg);
+  let next=clone(demoCfg);
+  if (cmd==='undo') {
+    if (!last) throw Error('没有可撤销的操作。');
+    next=last;
+  } else if (cmd==='listen') {
+    if (!(d.host==='127.0.0.1'||/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(d.host)) ||
+        !/^\d{1,3}(\.\d{1,3}){3}$/.test(d.host)||d.host.split('.').some(v=>+v>255)||
+        !Number.isInteger(d.port)||d.port<1024||d.port>65535) throw Error('请输入私有 IPv4 和有效端口。');
+    next.host=d.host; next.port=d.port;
+  } else if(cmd==='remove') next.items.splice(d.index,1);
+  else if(cmd==='rename') next.items[d.index].name=d.name.trim();
+  else if(cmd==='add'){
+    if (!d.kind||!/^https?:\/\//.test(d.base)) throw Error('请选择演示服务并核对基础地址。');
+    for (const row of d.items) {
+      if(next.items.some(x=>x.kind===d.kind&&x.mid===row.mid.trim()&&x.base===d.base)) throw Error('该模型已配置。');
+      next.items.push({name:row.name.trim(),mid:row.mid.trim(),kind:d.kind,base:d.base});
+    }
+  } else throw Error('演示暂不支持此操作。');
+  if(next.items.some(x=>!x.name||!x.mid||x.name.includes('*'))) throw Error('请填写有效的模型 ID 和别名。');
+  if(new Set(next.items.map(r=>r.name)).size!==next.items.length) throw Error('这个别名已经存在。');
+  last=cmd==='undo'?null:prev;
+  demoCfg=next; revision++;
+  return {ok:true};
+}
+
+const presets = [
+  ['自定义', 'openai', '', ''],
+  ['Strata', 'openai', 'http://127.0.0.1:47831/v1', 'strata'],
+  ['Unsloth Studio', 'openai', 'http://127.0.0.1:8888/v1', 'unsloth'],
+  ['Ollama', 'ollama_chat', 'http://127.0.0.1:11434', 'ollama'],
+  ['LM Studio', 'openai', 'http://127.0.0.1:1234/v1', 'lm'],
+  ['llama.cpp', 'openai', 'http://127.0.0.1:8080/v1', 'llama'],
+  ['vLLM', 'openai', 'http://127.0.0.1:8000/v1', 'vllm']
+];
+let state = {items: []}, chosen = [], current = 0, seq = 0;
+
+function el(tag, text, css) {
+  const item = document.createElement(tag);
+  if (text !== undefined) item.textContent = text;
+  if (css) item.className = css;
+  return item;
+}
+function btn(text, fn, css) {
+  const button = el('button', text, css);
+  button.onclick = fn;
+  return button;
+}
+function show(id, text, css = '') {
+  const box = $(id);
+  box.hidden = !text;
+  box.textContent = text;
+  box.className = 'notice ' + css;
+}
+function error(e) {
+  show('toast', e.message, 'bad');
+  $('toast').scrollIntoView({block:'nearest'});
+}
+function service() {
+  const kind = $('proto').value === 'custom' ? $('prefix').value.trim() : $('proto').value;
+  return {base:$('url').value.trim().replace(/\/+$/, ''), key:$('key').value.trim(),
+    auth:$('auth').value, kind};
+}
+function reset() {
+  seq++;
+  chosen = [];
+  $('search').value = '';
+  show('msg', '');
+  const custom = $('proto').value === 'custom';
+  $('other').hidden = !custom;
+  $('query').disabled = custom;
+  const {base,kind} = service();
+  $('path').textContent = custom ? '请手动填写模型 ID，前缀不含斜杠。'
+    : base ? '将请求 ' + base + (kind === 'ollama_chat' ? '/api/tags' : '/models')
+    : '按服务要求填写基础地址。若需要 /v1 请保留。';
+  render();
+}
+function addrChanged() {
+  $('key').value = '';
+  $('key').disabled = true;
+  $('auth').value = 'auto';
+  reset();
+}
+function choose(i, override) {
+  current = i;
+  const [,proto,base] = override || presets[i];
+  $('proto').value = ['openai','ollama_chat'].includes(proto) ? proto : 'custom';
+  $('prefix').value = proto;
+  $('url').value = base;
+  [...$('presets').children].forEach((h,j) => h.classList.toggle('active', i === j));
+  addrChanged();
+}
+function showRoute(it) {
+  const card = el('div', undefined, 'item');
+  const row = el('div', undefined, 'row');
+  const where = el('div', undefined, 'row');
+  row.append(el('strong', it.name), btn('改名', async () => {
+    const name = prompt('输入新的客户端别名', it.name);
+    if (name && name !== it.name) await mutate('rename', {index:it.index,name});
+  }, 'mini push'), btn('移除', async () => {
+    if (confirm('从网关移除 '+it.name+'？模型文件会保留。')) await mutate('remove', {index:it.index});
+  }, 'mini red'));
+  where.append(el('span', it.base, 'sub tiny'), btn('接入同一服务', () => {
+    const i = presets.findIndex(t => t[2] === it.base && t[1] === it.kind);
+    choose(Math.max(0,i), ['',it.kind,it.base]);
+    $('query').scrollIntoView({block:'nearest'});
+  }, 'mini'));
+  card.append(row, el('code', it.kind+'/'+it.mid), where);
+  $('services').append(card);
+}
+async function load() {
+  state = await api('state');
+  $('services').replaceChildren();
+  $('num').textContent = state.items.length;
+  $('undo').disabled = !state.undo;
+  $('host').value = state.host;
+  $('port').value = state.port;
+  $('lan').textContent = 'http://'+state.host+':'+state.port+'/v1';
+  state.items.forEach(showRoute);
+}
+async function mutate(cmd, extra = {}) {
+  try {
+    await api(cmd, extra);
+    addrChanged();
+    await load();
+    show('toast', '演示已更新。可以继续选择其他服务，或点击左上方的撤销按钮。', 'good');
+    window.scrollTo(0,0);
+  } catch (e) { error(e); }
+}
+function alias(s) {
+  const head = presets[current][3];
+  const v = s.trim().replace(/[^\w.\u3400-\u9fff-]+/g,'-').replace(/^-+|-+$/g,'');
+  return v ? (head ? head+'-' : '') + v : '';
+}
+function visible(x) {
+  return x.manual || x.mid.toLowerCase().includes($('search').value.toLowerCase());
+}
+function count() {
+  const n = chosen.filter(x => x.on).length;
+  const subset = chosen.filter(x => visible(x) && !x.exists);
+  $('all').checked = subset.length>0 && subset.every(x => x.on);
+  $('all').indeterminate = !$('all').checked && subset.some(x => x.on);
+  $('save').textContent = n ? '添加所选模型 ('+n+')' : '添加所选模型';
+  $('save').disabled = !n;
+}
+function render() {
+  $('models').replaceChildren();
+  $('picker').hidden = !chosen.length;
+  $('empty').hidden = !!chosen.length;
+  for (const x of chosen.filter(visible)) {
+    const row = el('div', undefined, 'model');
+    const check = el('input'), name = el('input');
+    const model = x.manual ? el('input') : el('code',x.mid);
+    check.type = 'checkbox';
+    check.checked = x.on;
+    check.disabled = x.exists;
+    check.onchange = () => { x.on = check.checked; count(); };
+    check.setAttribute('aria-label', '选择 '+x.mid);
+    name.placeholder = '别名';
+    name.value = x.name;
+    name.disabled = x.exists;
+    name.oninput = () => { x.name = name.value; x.fixed = true; };
+    if (x.manual) {
+      model.placeholder = '输入模型 ID';
+      model.value = x.mid;
+      model.oninput = () => { x.mid = model.value; if (!x.fixed) name.value = x.name = alias(x.mid); };
+    }
+    row.append(check, model, name);
+    $('models').append(row);
+  }
+  count();
+}
+presets.forEach((p,i) => $('presets').append(btn(p[0], () => choose(i))));
+$('url').oninput = addrChanged;
+$('proto').onchange = addrChanged;
+$('prefix').oninput = addrChanged;
+$('auth').onchange = () => {
+  $('key').value = '';
+  $('key').disabled = $('auth').value === 'none';
+  reset();
+};
+$('key').oninput = reset;
+$('apply').onclick = () => {
+  const host = $('host').value.trim();
+  if (host !== '127.0.0.1' && !confirm('演示只会更新地址示例，不会启动服务。继续？')) return;
+  mutate('listen', {host,port:Number($('port').value)});
+};
+$('undo').onclick = () => { if (confirm('撤销上一次保存的修改？')) mutate('undo'); };
+$('fresh').onclick = () => { addrChanged(); load().catch(error); };
+$('all').onchange = () => {
+  chosen.filter(x => visible(x) && !x.exists).forEach(x => x.on = $('all').checked);
+  render();
+};
+$('search').oninput = render;
+$('manual').onclick = () => {
+  seq++;
+  $('search').value = '';
+  show('msg','');
+  chosen.unshift({mid:'',name:'',manual:true,on:true});
+  render();
+  $('models').scrollTop = 0;
+  $('models').children[0].children[1].focus();
+};
+$('query').onclick = async () => {
+  const i = ++seq;
+  show('msg','正在读取后端模型列表…');
+  const s = service();
+  try {
+    const r = await api('discover',s);
+    if (i !== seq) return;
+    chosen = chosen.filter(x => x.manual);
+    $('search').value = '';
+    for (const mid of r.ids) {
+      const prev = state.items.find(t => t.kind===s.kind && t.mid===mid && t.base===s.base);
+      chosen.push({mid,name:prev ? '已配置 · '+prev.name : alias(mid),exists:!!prev,on:false});
+    }
+    render();
+    show('msg', r.ids.length ? '读取到 '+r.ids.length+' 个模型。勾选后检查客户端别名。' : '后端列表为空，可手动添加。');
+  } catch (e) { if (i === seq) show('msg',e.message,'bad'); }
+};
+$('save').onclick = async () => {
+  const items = chosen.filter(x => x.on).map(x => ({name:x.name,mid:x.mid}));
+  if (!items.length) return;
+  $('save').disabled = true;
+  await mutate('add', {...service(),items});
+  count();
+};
+$('resetDemo').onclick=()=>location.reload();
+async function beginDemo(){
+  choose(3);
+  await load();
+  await $('query').onclick();
+  chosen[1].on=true;
+  chosen[1].name='daily';
+  render();
+}
+beginDemo().catch(error);
+</script>
+</body>
+</html>
