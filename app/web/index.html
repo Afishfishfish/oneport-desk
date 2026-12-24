@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型管理 · OnePort Desk</title>
+<link rel="stylesheet" href="/desk.css">
+
+<body>
+<header>
+<nav>
+<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#6ce2ca" stroke-width="2.4" stroke-linejoin="round">
+<path d="M2 9 15 2 28 9 15 16Z M2 15 15 22 28 15 M2 21 15 28 28 21"/>
+</svg>
+<b>OnePort Desk</b>
+<small>本地网关</small>
+<span class="push">●　仅本机管理</span>
+</nav>
+</header>
+<main>
+<div class="row spread">
+<div>
+<h1>模型管理</h1>
+<p>将不同推理服务接到同一个 API 地址。</p>
+</div>
+<button id="undo" disabled>撤销上次修改</button>
+</div>
+<div id="toast" class="notice" hidden role="status">
+</div>
+<div class="grid">
+<div class="panel left">
+<div class="pad line row">
+<h2>已配置模型</h2>
+<span id="num" class="count">0</span>
+<button class="mini push" id="fresh">刷新</button>
+</div>
+<div id="services">
+</div>
+<div class="pad">
+<h3>客户端地址</h3>
+<code id="lan">
+</code>
+<p class="hint">运行 Start.cmd 后可用。复制密钥请双击 Copy-Key.cmd。</p>
+<details id="bind">
+<summary>更改监听地址和端口</summary>
+<label for="host">本机 IPv4 与端口</label>
+<div class="row">
+<input id="host" spellcheck="false" aria-label="本机地址">
+<input id="port" type="number" min="1024" max="65535" aria-label="端口">
+</div>
+<p class="hint">127.0.0.1 只允许本机。局域网请填本机私有 IPv4，并限制防火墙来源。HTTP 不加密。</p>
+<button id="apply" class="space">保存监听设置</button>
+</details>
+</div>
+</div>
+<div class="panel">
+<div class="pad">
+<h2>接入服务</h2>
+<p>选择常用服务预填地址，也可以直接填写其他服务。</p>
+<div class="chips" id="presets">
+</div>
+<div class="connection">
+<div>
+<label for="proto">接口协议</label>
+<select id="proto">
+<option value="openai">OpenAI 兼容</option>
+<option value="ollama_chat">Ollama 原生</option>
+<option value="custom">自定义前缀</option>
+</select>
+</div>
+<div>
+<label for="url">API 基础地址</label>
+<input autocomplete="off" id="url" spellcheck="false" placeholder="http://127.0.0.1:端口/v1">
+</div>
+</div>
+<div id="other" hidden>
+<label for="prefix">LiteLLM 提供商前缀</label>
+<input id="prefix" placeholder="仅适用于可用 model、api_base、api_key 配置的提供商">
+</div>
+<p id="path" class="hint">
+</p>
+<label for="key">后端 API Key　<span class="faint">请勿输入网关管理员密钥</span>
+</label>
+<div class="row">
+<select id="auth">
+<option value="auto">沿用同地址密钥或免密</option>
+<option value="new">使用新密钥</option>
+<option value="none">免密访问</option>
+</select>
+<input type="password" id="key" autocomplete="new-password" placeholder="已有配置可留空">
+</div>
+<p class="hint">新密钥由本机 Windows 账户加密保存。远程服务请使用 HTTPS。</p>
+<div class="row spread section">
+<h2>选择模型</h2>
+<div class="row">
+<button id="manual">＋ 手动添加</button>
+<button id="query" class="primary">获取模型</button>
+</div>
+</div>
+<div class="notice" id="msg" hidden role="status">
+</div>
+<div class="blank" id="empty">获取模型列表后勾选，或手动填写模型 ID</div>
+<div id="picker" hidden>
+<input id="search" type="search" placeholder="按模型 ID 筛选">
+<div class="cols">
+<input id="all" type="checkbox" title="选择筛选结果">
+<span>后端模型 ID</span>
+<span>客户端别名（可改）</span>
+</div>
+<div id="models" class="list">
+</div>
+</div>
+</div>
+<div class="row spread foot">
+<p>保存后重启 Start.cmd，再刷新客户端。</p>
+<button class="primary" id="save" disabled>添加所选模型</button>
+</div>
+</div>
+</div>
+</main>
+
+<script src="/desk.js"></script>
+</body>
+</html>

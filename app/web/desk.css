@@ -1,0 +1,87 @@
+
+* { box-sizing:border-box }
+body { margin:0; background:#f3f5f7; color:#1b293d; font:14px/1.6 "Microsoft YaHei UI","PingFang SC",Arial,sans-serif }
+header { background:#122739; color:white }
+nav,main { margin:auto; max-width:1220px; padding:0 28px }
+nav,.row { display:flex; align-items:center; gap:10px }
+nav { height:68px }
+nav svg { margin-right:3px }
+nav b { font:700 21px Arial; letter-spacing:-.5px }
+nav small { color:#b9cbdc; padding-left:15px; border-left:1px solid #556675; font-size:13px }
+nav span { color:#9ee6d4; font-size:13px }
+main { padding-top:28px; padding-bottom:28px }
+.spread { justify-content:space-between }
+.push { margin-left:auto }
+h1,h2,h3,p { margin:0 }
+h1 { font-size:25px }
+h2 { font-size:17px }
+h3 { font-size:14px }
+p,.sub,small { color:#637389; font-size:13px }
+code { font:13px Consolas,monospace }
+button,select,input { font:inherit; outline:none; border:1px solid #ccd5dd; border-radius:8px; background:white; color:inherit; padding:9px 12px; min-width:0 }
+input,select { width:100% }
+button { cursor:pointer; font-weight:600; white-space:nowrap }
+button:hover { background:#f0f8f7; border-color:#70bcb3 }
+button:disabled { opacity:.48; cursor:default }
+input:focus,select:focus,button:focus-visible { outline:2px solid #45b3a7; outline-offset:1px }
+.primary { background:#00796e; color:white; border-color:#00796e }
+.primary:hover { background:#00685d }
+.grid { display:grid; gap:20px; grid-template-columns:36% 1fr; margin-top:22px; align-items:start }
+.panel { background:white; border:1px solid #dce3e8; border-radius:14px; overflow:hidden; box-shadow:0 3px 8px #13283e04 }
+.pad { padding:21px 23px }
+.line { border-bottom:1px solid #e5eaf0 }
+.count { background:#eaf4f2; color:#00776c; padding:1px 9px; border-radius:10px; font:600 13px/1.6 Arial }
+.item { padding:17px 21px; border-bottom:1px solid #e9eef2; overflow-wrap:anywhere }
+.item strong { font-size:15px }
+.item code { display:block; margin:4px 0 9px; color:#536278 }
+.mini { padding:2px 4px; font-size:12px; border:0; color:#136f69; background:none }
+.red { color:#aa423c }
+.item .row { gap:6px }
+.tiny { font-size:12px }
+label { display:block; margin:15px 0 6px; color:#32455b; font-weight:600; font-size:13px }
+.chips { display:flex; flex-wrap:wrap; gap:7px; margin:15px 0 }
+.chips button { padding:5px 11px; font-size:13px }
+.chips .active { background:#eaf7f4; color:#006f64; border-color:#72c2b7 }
+.connection { display:grid; grid-template-columns:170px 1fr; gap:12px }
+.hint { margin-top:6px; font-size:12px; overflow-wrap:anywhere }
+.section { padding-top:20px; margin-top:21px; border-top:1px solid #e1e7ed }
+.blank { padding:26px 10px; text-align:center; background:#f8fafb; border:1px dashed #ced7e1; border-radius:10px; color:#65768a; margin:14px 0 }
+.list { max-height:325px; overflow:auto }
+.model,.cols { display:grid; grid-template-columns:21px minmax(0,1fr) minmax(0,1fr); align-items:center; gap:10px; margin:10px 0 }
+.model input { font-size:13px; padding:7px 9px }
+.model code { overflow-wrap:anywhere }
+.cols { font-size:12px; color:#53657b }
+.model [type=checkbox],.cols input { width:16px; height:16px; accent-color:#00796e; cursor:pointer }
+.notice { background:#eff6ff; color:#235882; border-radius:8px; margin-top:14px; font-size:13px; padding:10px 12px }
+.bad { background:#fff0ed; color:#a23425 }
+.good { background:#e7f8f3; color:#006454 }
+.foot { background:#f9fafb; padding:13px 22px; border-top:1px solid #e4eaf0 }
+.faint { color:#6f7b8a; font-weight:400 }
+#search { margin-top:12px }
+#services { max-height:550px; overflow:auto }
+.hide,[hidden] { display:none!important }
+#key { flex:1 }
+#auth { width:190px }
+.space { margin-top:15px }
+.flex { flex:1; min-width:0 }
+.wrap { flex-wrap:wrap }
+@media(max-width:840px) { .grid { grid-template-columns:1fr }
+.left { order:2 }
+.connection { grid-template-columns:1fr; gap:0 }
+main,nav { padding-left:14px; padding-right:14px }
+.pad { padding:17px }
+#auth { width:140px }
+nav small { display:none }
+.foot { flex-wrap:wrap }
+.chips button { padding:5px 8px }
+.model { gap:5px }
+.row { flex-wrap:wrap }
+ }
+
+
+#lan { display:block; margin:8px 0 12px; color:#00695e; overflow-wrap:anywhere }
+#bind { padding-top: 10px }
+#port { width: 90px }
+#services:empty { padding:22px }
+#services:empty::before { content:'还没有模型。先选服务，再添加模型。'; color:#637389 }
+#host { flex:1 }
