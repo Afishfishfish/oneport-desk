@@ -1,0 +1,39 @@
+# Python and transient data
+.venv*/
+.test-venv/
+__pycache__/
+*.py[cod]
+.cache/
+.coverage
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+*.zip
+
+# Local runtime data and secrets
+.env
+.env.*
+*.dpapi
+*.dpapi.*
+*.bak
+*.log
+*.key
+*.pem
+*.sqlite*
+*.db
+*.lock
+config.yaml
+config.yml
+runtime*.yaml
+credentials*.json
+
+# Model weights
+*.gguf
+*.safetensors
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
