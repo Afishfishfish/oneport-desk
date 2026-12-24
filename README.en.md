@@ -12,7 +12,11 @@
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-516574"></a>
 </p>
 
-# OnePort Desk
+<h1 align="center">
+  <img src="docs/OnePort-Logo.png" width="100" alt="OnePort Desk Logo">
+  <br>
+  OnePort Desk
+</h1>
 
 **Use Ollama, Strata and LM Studio from one OpenAI-compatible endpoint. Change the model in your chat client and keep the same URL and key.**
 
